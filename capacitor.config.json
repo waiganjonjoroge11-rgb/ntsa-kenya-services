@@ -1,0 +1,9 @@
+{
+  "appId": "ke.co.ntsa.services",
+  "appName": "NTSA Kenya Services",
+  "webDir": "dist",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  }
+}
