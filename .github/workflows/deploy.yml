@@ -28,6 +28,10 @@ jobs:
           node-version: 22
       - name: Install dependencies
         run: npm install
+      - name: Check dependency advisories
+        run: |
+          npm audit --json > audit.json || true
+          node -e "const a=require('./audit.json'); for (const [name,v] of Object.entries(a.vulnerabilities||{})) console.log(name+': '+v.severity+'; fix='+JSON.stringify(v.fixAvailable))"
       - name: Build for GitHub Pages
         run: npm run build
         env:
@@ -38,7 +42,8 @@ jobs:
           cp -R dist/. .
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f index.html assets manifest.webmanifest icon.svg sw.js .nojekyll
+          git add -f index.html assets manifest.webmanifest icon.svg sw.js
+          if [ -f .nojekyll ]; then git add -f .nojekyll; fi
           if ! git diff --cached --quiet; then
             git commit -m "Publish compiled NTSA Kenya Services site"
             git push
