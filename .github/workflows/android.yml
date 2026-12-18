@@ -26,6 +26,8 @@ jobs:
           distribution: temurin
           java-version: '21'
       - run: npm install
+      - name: Apply non-breaking dependency security fixes
+        run: npm audit fix
       - name: Check dependency security
         run: npm audit --audit-level=high
       - name: Build web assets for Android
