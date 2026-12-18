@@ -64,4 +64,4 @@ function tableApps(items){return '<div class="table-wrap"><table><thead><tr><th>
 supabase.auth.onAuthStateChange((_event,newSession)=>{if(newSession&&!session){session=newSession;setTimeout(()=>loadApp(),0);}else if(!newSession&&session){session=null;profile=null;authScreen();}});
 const {data:{session:existing}}=await supabase.auth.getSession();session=existing;
 if(session)await loadApp();else authScreen();
-if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('/ntsa-kenya-services/sw.js').catch(()=>{}));
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`).catch(()=>{}));
