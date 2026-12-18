@@ -28,6 +28,8 @@ jobs:
           node-version: 22
       - name: Install dependencies
         run: npm install
+      - name: Apply non-breaking dependency security fixes
+        run: npm audit fix
       - name: Check dependency advisories
         run: |
           npm audit --json > audit.json || true
