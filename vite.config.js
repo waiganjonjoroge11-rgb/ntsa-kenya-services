@@ -1,6 +1,14 @@
 import { defineConfig } from 'vite';
+
+const target = process.env.VITE_TARGET || 'local';
+const base = target === 'pages' ? '/ntsa-kenya-services/' : './';
+
 export default defineConfig({
-  // GitHub Pages serves this repository under /ntsa-kenya-services/.
-  // Capacitor and local previews use relative asset paths.
-  base: process.env.GITHUB_ACTIONS === 'true' ? '/ntsa-kenya-services/' : './'
+  root: 'app',
+  publicDir: '../public',
+  base,
+  build: {
+    outDir: '../dist',
+    emptyOutDir: true
+  }
 });
