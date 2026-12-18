@@ -1,34 +1,45 @@
-name: Deploy NTSA Kenya Services
+name: Build and publish NTSA Kenya Services
 on:
   push:
     branches: [main]
+    paths:
+      - 'app/**'
+      - 'src/**'
+      - 'public/**'
+      - 'package.json'
+      - 'vite.config.js'
+      - 'capacitor.config.json'
+      - '.github/workflows/deploy.yml'
   workflow_dispatch:
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+  contents: write
 concurrency:
-  group: pages
+  group: publish-main-root
   cancel-in-progress: true
 jobs:
-  build:
+  build-and-publish:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm install
-      - run: npm run build
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: dist
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
-    needs: build
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
+      - name: Install dependencies
+        run: npm install
+      - name: Build for GitHub Pages
+        run: npm run build
+        env:
+          VITE_TARGET: pages
+      - name: Publish compiled site to the Pages branch root
+        run: |
+          rm -rf assets
+          cp -R dist/. .
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f index.html assets manifest.webmanifest icon.svg sw.js
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish compiled NTSA Kenya Services site"
+            git push
+          fi
