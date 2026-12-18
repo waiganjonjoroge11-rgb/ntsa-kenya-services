@@ -38,7 +38,7 @@ jobs:
           cp -R dist/. .
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f index.html assets manifest.webmanifest icon.svg sw.js
+          git add -f index.html assets manifest.webmanifest icon.svg sw.js .nojekyll
           if ! git diff --cached --quiet; then
             git commit -m "Publish compiled NTSA Kenya Services site"
             git push
