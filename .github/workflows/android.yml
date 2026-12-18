@@ -3,10 +3,11 @@ on:
   workflow_dispatch:
   push:
     paths:
+      - 'app/**'
       - 'src/**'
       - 'public/**'
-      - 'index.html'
       - 'package.json'
+      - 'vite.config.js'
       - 'capacitor.config.json'
       - '.github/workflows/android.yml'
     branches: [main]
@@ -25,7 +26,10 @@ jobs:
           distribution: temurin
           java-version: '21'
       - run: npm install
-      - run: npm run build
+      - name: Build web assets for Android
+        run: npm run build
+        env:
+          VITE_TARGET: android
       - run: npx cap add android
       - run: npx cap sync android
       - name: Build debug APK
